@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="output.css">
+</head>
+<body>
+    <main class="w-full h-screen bg-white flex items-center justify-center">
+        <div class="w-[90%] h-[90%] flex">
+            <div class="w-[50%] h-[100%] bg-slate-400">
+                <div class="w-[100%] h-[12%] pl-[40px] pt-[20px]">
+                    <h1>Untitled Ul</h1>
+                </div>
+                <div class="w-[100%] h-[70%] flex items-center justify-center">
+                    <div class="w-[60%] h-[100%]">
+                        <div class="w-[100%] h-[20%]">
+                            <h1 class="text-[30px]">Welcome back</h1>
+                            <p>Welcome back! Please enter your details</p>
+                        </div>
+                        <div class="w-[100%] h-[50%] flex flex-col">
+                            <label class="ml-[30px]" for="">Email</label>
+                            <input class="w-[80%] h-[15%] mt-[3px] ml-[34px] rounded-[8px] pl-[10px]" id="email" type="Email">
+                            <label class="mt-[25px] ml-[30px]" for="">PassWord</label>
+                            <input class="w-[80%] h-[15%] mt-[3px] ml-[34px] rounded-[8px] pl-[10px]" id="password" type="PasssWord">
+                            <div class="w-[100%] h-[20%] flex mt-[10px] pt-[10px] pl-[30px]">
+                                <div class="w-[50%] h-[100%] ">
+                                    <input type="checkbox">Remember for 30 day
+                                </div>
+                                <div class="w-[50%] h-[100%]">
+                                    <a class="ml-[25px]" href="#">Forget password</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Result Message -->
+                        <p id="result" class="text-red-600 ml-[34px] mt-[10px]"></p>
+                        <div class="w-[100%] h-[25%]">
+                            <button onclick="account()" class="w-[80%] h-[35px] ml-[30px] bg-green-400 rounded-[5px]"> Sign in</button> 
+                            <button class="w-[80%] h-[35px] ml-[30px] bg-sky-500 rounded-[5px] mt-[10px]">Sing in with Google</button>
+                            <div class="w-[100%] h-[30px] mt-[7px] flex ">
+                            <p class="ml-[75px]">Don't have an account?</p>
+                            <a class="ml-[10px]" href="#">Sign in</a>
+                            </div>
+                        </div>
+                        <div class="w-[100%] h-[10%]"></div>
+                    </div>
+                </div>
+                <div class="w-[100%] h-[18%]">
+                    <p></p>
+                </div>
+            </div>
+            <div class="w-[50%] h-[100%]">
+                <div class="w-full h-[50%] bg-gray-300 mt-[-800px] text-[1000px] ml-[300px]">
+                    .
+                </div>
+                <div class="w-full h-[50%] bg-slate-500"></div>
+            </div>
+        </div>
+    </main>
+</body>
+<script>
+    function account() {
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const result = document.getElementById("result");
+
+    if (email === "dysky712@gmail.com" && password === "dysky1234") {
+      // Show success
+    result.textContent = "✅ Login successful!";
+    result.classList.remove("text-red-600");
+    result.classList.add("text-green-600");
+
+      // Redirect to another HTML page after 1 second
+    setTimeout(() => {
+        window.location.href = "index3.html"; // ← replace with your file name
+    }, 1000);
+
+    } else {
+      // Show error
+    result.textContent = "❌ Incorrect email or password.";
+    result.classList.remove("text-green-600");
+    result.classList.add("text-red-600");
+    }
+}
+</script>
+</html>
